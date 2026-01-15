@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GSMS - Orders</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.3">
+
+    <style>
+        #ordersTable th {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+        #ordersTable td {
+            vertical-align: middle !important;
+        }
+        .btn-sm {
+            padding: 4px 10px;
+        }
+
+        /* FIXED SPACING FOR ACTION BUTTONS */
+        .action-btn {
+            margin-right: 10px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body class="tooltips">
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header content rows-content-header">
+        <button class="button-menu-mobile show-sidebar">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <div class="navbar navbar-default">
+            <div class="container">
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav visible-lg visible-md limit-chars">
+                        <ul class="breadcrumb">
+                            <a href="index.html">
+                                <i class="zmdi zmdi-view-dashboard zmdi-hc-fw" title="Dashboard"></i>
+                            </a>
+                            <a href="orders.html">
+                                <i class="zmdi zmdi-assignment-check zmdi-hc-fw" title="Orders"></i>
+                            </a>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+
+            <div class="box-info full">
+                <h2>Orders</h2>
+
+                <div class="panel-body pt-0">
+
+                    <!-- CREATE NEW ORDER BUTTON -->
+                    <div class="row mb-4">
+                        <div class="col-sm-12">
+                            <a href="order.html" class="btn btn-primary btn-sm pull-right">
+                                <i class="zmdi zmdi-plus"></i> Create New Order
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ORDERS TABLE -->
+                    <table class="table table-bordered" id="ordersTable">
+                        <thead>
+                        <tr>
+                            <th style="width: 180px;">Datetime</th>
+                            <th style="width: 120px;">Order ID</th>
+                            <th>Customer</th>
+                            <th style="width: 120px;">Total</th>
+                            <th style="width: 150px;">Items</th>
+                            <th style="width:150px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Filled dynamically by orders.js -->
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- JS SCRIPTS -->
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/packages/bootstrap.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/orders.js"></script>
+
+</body>
+</html>

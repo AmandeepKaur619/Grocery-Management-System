@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GSMS - Edit Order</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.3">
+
+    <style>
+        /* small niceties for controls */
+        #itemsTable .form-control { min-width: 80px; }
+        .action-col { white-space: nowrap; }
+        .btn-space { margin-right: 8px; margin-bottom:6px; }
+        .top-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    </style>
+</head>
+
+<body class="tooltips">
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header content rows-content-header">
+        <button class="button-menu-mobile show-sidebar">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <div class="navbar navbar-default">
+            <div class="container">
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav visible-lg visible-md limit-chars">
+                        <ul class="breadcrumb">
+                            <a href="index.html">
+                                <i class="zmdi zmdi-view-dashboard zmdi-hc-fw" title="Dashboard"></i>
+                            </a>
+                            <a href="orders.html">
+                                <i class="zmdi zmdi-assignment-check zmdi-hc-fw" title="Orders"></i>
+                            </a>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+            <div class="box-info full">
+                <div class="top-controls">
+                    <h2>Edit Order</h2>
+                    <div>
+                        <a href="orders.html" class="btn btn-secondary btn-sm btn-space">Back to Orders</a>
+                    </div>
+                </div>
+
+                <div class="panel-body pt-0">
+                    <form id="updateOrderForm">
+                        <input type="hidden" id="order_id">
+
+                        <div class="row mb-2">
+                            <div class="col-sm-6">
+                                <label>Customer Name</label>
+                                <input type="text" id="customer_name" class="form-control" required>
+                            </div>
+
+                            <div class="col-sm-6 text-right">
+                                <label>Order Date</label>
+                                <div id="order_datetime" style="padding-top:7px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <button type="button" id="addItemBtn" class="btn btn-primary btn-sm">Add Item</button>
+                        </div>
+
+                        <table class="table table-bordered mt-2" id="itemsTable">
+                            <thead>
+                            <tr>
+                                <th style="min-width: 260px;">Product</th>
+                                <th style="width:120px">Price</th>
+                                <th style="width:120px">Qty</th>
+                                <th style="width:140px">Line Total</th>
+                                <th style="width:120px">Action</th>
+                            </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                        <div class="row">
+                            <div class="col-sm-8 text-right">
+                                <h4>Total:</h4>
+                            </div>
+                            <div class="col-sm-4">
+                                <h4 id="grand_total">0.00</h4>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-success">Update Order</button>
+                            <button type="button" id="resetBtn" class="btn btn-warning">Reset Items from Server</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/packages/bootstrap.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/edit-order.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GSMS - Dashboard</title>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+
+    <style>
+        .summary-card {
+            padding: 20px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+        }
+
+        .summary-card img {
+            width: 55px;
+            height: 55px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 30px;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        p {
+            margin: 0;
+            color: #555;
+            font-weight: 600;
+        }
+
+        body {
+            background: #f5f6f7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-4"><i class="zmdi zmdi-view-dashboard"></i> Dashboard</h2>
+
+    <div class="row">
+
+        <!-- Total Products -->
+        <div class="col-md-3 mb-4">
+            <div class="summary-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3081/3081935.png" alt="Products">
+                <p>Total Products</p>
+                <h3 id="totalProducts">0</h3>
+            </div>
+        </div>
+
+        <!-- Total Orders -->
+        <div class="col-md-3 mb-4">
+            <div class="summary-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png" alt="Orders">
+                <p>Total Orders</p>
+                <h3 id="totalOrders">0</h3>
+            </div>
+        </div>
+
+        <!-- Today Sales -->
+        <div class="col-md-3 mb-4">
+            <div class="summary-card">
+                <img src="https://cdn-icons-png.flaticon.com/128/1170/1170576.png" alt="Sales">
+                <p>Today Sales</p>
+                <h3 id="todaySales">₹0</h3>
+            </div>
+        </div>
+
+        <!-- Total Customers -->
+        <div class="col-md-3 mb-4">
+            <div class="summary-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Customers">
+                <p>Total Customers</p>
+                <h3 id="totalCustomers">0</h3>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/packages/bootstrap.min.js"></script>
+
+<script>
+    // AUTO LOAD SUMMARY COUNTS
+    function loadDashboard() {
+        $.get("/dashboardData", function(data) {
+            $("#totalProducts").text(data.total_products);
+            $("#totalOrders").text(data.total_orders);
+            $("#todaySales").text("₹" + data.today_sales);
+            $("#totalCustomers").text(data.total_customers);
+        });
+    }
+
+    $(document).ready(function() {
+        loadDashboard();
+    });
+</script>
+
+</body>
+</html>

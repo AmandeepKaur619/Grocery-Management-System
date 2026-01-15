@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> GSMS - Order Details </title>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+
+    <!-- Same fonts & theme as order.html -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+
+    <link media="all" rel="stylesheet" href="css/bootstrap.min.css">
+    <link media="all" rel="stylesheet" href="css/style.css?v=1.0">
+    <link media="all" rel="stylesheet" href="css/custom.css?v=1.3.3">
+</head>
+
+<body class="tooltips">
+<div class="container">
+
+    <!-- HEADER (same as order.html) -->
+    <div class="header content rows-content-header">
+        <button class="button-menu-mobile show-sidebar">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <div class="navbar navbar-default" role="navigation">
+            <div class="container">
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav visible-lg visible-md limit-chars">
+                        <ul class="breadcrumb">
+                            <a href="index.html">
+                                <i class="zmdi zmdi-view-dashboard zmdi-hc-fw"
+                                   title="Dashboard"></i>
+                            </a>
+                            <a href="manage-product.html">
+                                <i class="zmdi zmdi-assignment zmdi-hc-fw"
+                                   title="Products"></i>
+                            </a>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE BODY -->
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+
+            <div class="box-info full" id="orderDetailsBox">
+                <h2>
+                    Order Details
+                    <button onclick="window.history.back()"
+                            class="btn btn-sm btn-primary pull-right">
+                        Back
+                    </button>
+                </h2>
+
+                <!-- ORDER SUMMARY -->
+                <div class="panel-body pt-0">
+                    <div class="row mb-4">
+                        <div class="col-sm-4">
+                            <label><b>Customer Name:</b></label>
+                            <span id="custName"></span>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label><b>Date:</b></label>
+                            <span id="orderDate"></span>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label><b>Total:</b></label>
+                            <span id="orderTotal"></span> Rs
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEMS TABLE -->
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price (Rs)</th>
+                        <th>Quantity</th>
+                        <th>Total (Rs)</th>
+                    </tr>
+                    </thead>
+                    <tbody id="orderItemsTable"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+
+<script>
+    // Read order ID from query string
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get("order_id");
+
+    if (!orderId) {
+        alert("Order ID missing!");
+    }
+
+    // FETCH DETAILS
+    $.get("http://127.0.0.1:5000/getOrderDetails?order_id=" + orderId,
+        function (response) {
+
+            // Fill summary
+            $("#custName").text(response.customer_name);
+            $("#orderDate").text(response.date_time);
+            $("#orderTotal").text(response.total);
+
+            // Fill items table
+            let rows = "";
+            response.items.forEach(item => {
+                rows += `
+                    <tr>
+                        <td>${item.product_name}</td>
+                        <td>${item.price_per_unit}</td>
+                        <td>${item.quantity}</td>
+                        <td>${item.total_price}</td>
+                    </tr>`;
+            });
+
+            $("#orderItemsTable").html(rows);
+        });
+</script>
+
+</body>
+</html>

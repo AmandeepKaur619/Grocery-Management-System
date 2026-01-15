@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GSMS - Login</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.3">
+
+    <style>
+        body {
+            background: url('images/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(2px);
+        }
+
+        .login-box {
+            width: 400px;
+            margin: 120px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.92);
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.25);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to   {opacity: 1; transform: translateY(0);}
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .error-text {
+            color: red;
+            text-align: center;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        /* Eye icon inside input */
+        .eye-icon {
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .link-btn {
+            font-size: 14px;
+            cursor: pointer;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <div class="login-title">GSMS Login</div>
+
+        <div class="error-text" id="errorMsg">Invalid Username or Password</div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Username</label>
+                <input id="username" type="text" class="form-control" placeholder="Enter username" required>
+            </div>
+
+            <div class="form-group mt-2">
+                <label>Password</label>
+                <div style="position: relative;">
+                    <input id="password" type="password" class="form-control" placeholder="Enter password" required>
+                    <span id="togglePassword" class="eye-icon">👁️</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-3">Login</button>
+
+            <div class="text-center mt-3">
+                <span class="link-btn" data-bs-toggle="modal" data-bs-target="#createModal">Create Account</span> |
+                <span class="link-btn" data-bs-toggle="modal" data-bs-target="#forgotModal">Forgot Password?</span>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- Create Account Modal -->
+    <div class="modal fade" id="createModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content p-3">
+
+          <h4>Create New Account</h4>
+
+          <label class="mt-2">Username</label>
+          <input id="newUser" type="text" class="form-control">
+
+          <label class="mt-2">Password</label>
+          <input id="newPass" type="password" class="form-control">
+
+          <label class="mt-2">Role</label>
+          <select id="newRole" class="form-control">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Inventory Manager</option>
+            <option value="Cashier">Cashier</option>
+          </select>
+
+          <button class="btn btn-success mt-3" onclick="createAccount()">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content p-3">
+
+          <h4>Reset Password</h4>
+          <p>Enter username to reset password</p>
+
+          <input id="fpUser" type="text" class="form-control" placeholder="Username">
+
+          <button class="btn btn-primary mt-3" onclick="resetPassword()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+
+    <script src="js/packages/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+
+    <script>
+        /* ALWAYS ask login → no auto login */
+        localStorage.removeItem("gsms_login");
+
+        /* Default users if none exist */
+        if (!localStorage.getItem("gsms_users")) {
+            let defaultUsers = [
+                { username: "admin", password: "1234", role: "Admin" }
+            ];
+            localStorage.setItem("gsms_users", JSON.stringify(defaultUsers));
+        }
+
+        /* Show / Hide password */
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            let passField = document.getElementById("password");
+
+            if (passField.type === "password") {
+                passField.type = "text";
+                this.textContent = "🙈";
+            } else {
+                passField.type = "password";
+                this.textContent = "👁️";
+            }
+        });
+
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let user = document.getElementById("username").value.trim();
+            let pass = document.getElementById("password").value.trim();
+            let users = JSON.parse(localStorage.getItem("gsms_users"));
+
+            let found = users.find(u => u.username === user && u.password === pass);
+
+            if (found) {
+                localStorage.setItem("gsms_login", "true");
+                localStorage.setItem("gsms_role", found.role);
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("errorMsg").style.display = "block";
+            }
+        });
+
+        /* CREATE ACCOUNT */
+        function createAccount() {
+            let newUser = document.getElementById("newUser").value.trim();
+            let newPass = document.getElementById("newPass").value.trim();
+            let newRole = document.getElementById("newRole").value;
+
+            if (!newUser || !newPass) {
+                alert("All fields required");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("gsms_users"));
+            users.push({ username: newUser, password: newPass, role: newRole });
+
+            localStorage.setItem("gsms_users", JSON.stringify(users));
+            alert("Account Created!");
+            location.reload();
+        }
+
+        /* FORGOT PASSWORD */
+        function resetPassword() {
+            let username = document.getElementById("fpUser").value.trim();
+            let users = JSON.parse(localStorage.getItem("gsms_users"));
+
+            let found = users.find(u => u.username === username);
+
+            if (!found) {
+                alert("User not found!");
+                return;
+            }
+
+            let newPass = prompt("Enter New Password:");
+            if (!newPass) return;
+
+            found.password = newPass;
+
+            localStorage.setItem("gsms_users", JSON.stringify(users));
+            alert("Password Updated!");
+        }
+    </script>
+
+</body>
+</html>
